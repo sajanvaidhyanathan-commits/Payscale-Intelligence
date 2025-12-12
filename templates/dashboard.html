@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="header-section">
+        <h1>Kibo RevOps Pricing</h1>
+        <p>Configure product bundles and generate quotes.</p>
+
+        <form action="{{ url_for('update_settings') }}" method="POST" class="settings-form">
+            <div style="display:flex; flex-direction:column; gap:2px;">
+                <label style="font-size:0.75rem;">Accent</label>
+                <input type="color" name="theme_color" value="{{ current_user.theme_color or '#38bdf8' }}"
+                    oninput="updateTheme(this.value)" onchange="this.form.submit()">
+            </div>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+                <label style="font-size:0.75rem;">Background</label>
+                <input type="color" name="background_color" value="{{ current_user.background_color or '#0f172a' }}"
+                    oninput="updateBackground(this.value)" onchange="this.form.submit()">
+            </div>
+        </form>
+    </div>
+
+    <div class="calculator-grid">
+        <!-- Input Section -->
+        <div class="card input-card">
+            <h3>New Quote Configuration</h3>
+            <form action="{{ url_for('calculate') }}" method="POST">
+                <div class="form-group">
+                    <label>Customer Name</label>
+                    <input type="text" name="customer_name" placeholder="e.g. Acme Corp" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Products</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="products" value="oms">
+                            <span>OMS</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="products" value="ecomm">
+                            <span>Ecommerce</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="products" value="agentic">
+                            <span>Agentic</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="products" value="dropship">
+                            <span>Drop Shipping</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="products" value="premium_support">
+                            <span>Premium Support</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Contract Term (Years)</label>
+                        <select name="years">
+                            <option value="1">1 Year</option>
+                            <option value="2">2 Years</option>
+                            <option value="3">3 Years</option>
+                        </select>
+                    </div>
+                    <div class="form-group half">
+                        <label>Discount (%)</label>
+                        <select name="discount">
+                            <option value="0">0%</option>
+                            <option value="3">3%</option>
+                            <option value="5">5%</option>
+                            <option value="10">10%</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="base-fee-notice">
+                    <small>* Includes mandatory $100k Base Platform Fee</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width">Calculate Quote</button>
+            </form>
+        </div>
+
+        <!-- History Section -->
+        <div class="card history-card">
+            <h3>Recent Quotes</h3>
+            {% if quotes %}
+            <div class="quote-list">
+                {% for quote in quotes %}
+                <div class="quote-item" onclick="this.classList.toggle('active')">
+                    <div class="quote-summary">
+                        <div class="quote-info">
+                            <strong>{{ quote.customer_name }}</strong>
+                            <span>{{ quote.created_at.strftime('%Y-%m-%d') }} • {{ quote.years_input }} Year Term</span>
+                        </div>
+                        <div class="quote-value">
+                            ${{ "{:,.2f}".format(quote.total_tcv) }}
+                        </div>
+                    </div>
+                    <div class="quote-details">
+                        <div class="detail-section">
+                            <strong>Line Items (Annual):</strong>
+                            {% for item in quote.breakdown.get('line_items', []) %}
+                            <div class="detail-row">
+                                <span>{{ item.name }}</span>
+                                <span>${{ "{:,.2f}".format(item.price) }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="detail-row summary-row">
+                            <span>Annual Gross:</span>
+                            <span>${{ "{:,.2f}".format(quote.breakdown.get('annual_gross', 0)) }}</span>
+                        </div>
+
+                        {% if quote.breakdown.get('discount_amount', 0) > 0 %}
+                        <div class="detail-row discount">
+                            <span>Discount ({{ quote.breakdown.get('discount_percent') }}%):</span>
+                            <span>-${{ "{:,.2f}".format(quote.breakdown.get('discount_amount', 0)) }}</span>
+                        </div>
+                        {% endif %}
+
+                        <div class="detail-row summary-row final">
+                            <span>Annual Net:</span>
+                            <span>${{ "{:,.2f}".format(quote.breakdown.get('annual_net', 0)) }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-state">No quotes generated yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

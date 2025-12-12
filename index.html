@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sajan Private Salary App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-wallet"></i>
+                <h1>Sajan Private Salary App</h1>
+            </div>
+            <p class="subtitle">Personal RevOps Relocation Calculator (FY 25-26)</p>
+        </header>
+
+        <section class="calculator-grid">
+            <!-- Input Panel -->
+            <div class="card input-panel">
+                <h2><i class="fa-solid fa-sliders"></i> Your Profile</h2>
+
+                <div class="input-grid-2">
+                    <div class="input-group">
+                        <label for="job-title">Job Title</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <input type="text" id="job-title" placeholder="e.g. Director of RevOps">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="yoe">Years of Exp (YOE)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-clock"></i>
+                            <input type="text" id="yoe" placeholder="e.g. 10" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-grid-2">
+                    <div class="input-group">
+                        <label for="current-city">Current City</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-city"></i>
+                            <input type="text" id="current-city" placeholder="e.g. Chennai" value="Chennai">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="current-ctc">Current Annual CTC (₹)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-indian-rupee-sign"></i>
+                            <input type="text" id="current-ctc" placeholder="40,00,000" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Current Annual Expenses</h3>
+                <div class="input-grid-3">
+                    <div class="input-group">
+                        <label for="curr-rent">Rent</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-house"></i>
+                            <input type="text" id="curr-rent" placeholder="0" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="curr-travel">Travel</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-bus"></i>
+                            <input type="text" id="curr-travel" placeholder="0" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="curr-food">Food</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-utensils"></i>
+                            <input type="text" id="curr-food" placeholder="0" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-grid-2">
+                    <div class="input-group">
+                        <label for="loans">Annual Loan EMIs (₹)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-house-chimney-user"></i>
+                            <input type="text" id="loans" placeholder="0" inputmode="numeric">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="family-expenses">Annual Family Expenses (₹)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-users"></i>
+                            <input type="text" id="family-expenses" placeholder="0" inputmode="numeric">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="calc-btn" class="primary-btn">
+                    Calculate Requirement <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Summary Panel (Dynamic) -->
+            <div class="card summary-panel glass">
+                <h2><i class="fa-solid fa-location-dot"></i> Current Status</h2>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <span class="label">Gross CTC</span>
+                        <span class="value" id="base-gross">₹0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Net In-Hand</span>
+                        <span class="value" id="base-net">₹0</span>
+                    </div>
+                    <div class="stat-item highlight">
+                        <span class="label">Current Surplus / Savings</span>
+                        <span class="value positive" id="base-savings">₹0</span>
+                    </div>
+                </div>
+                <div class="info-tag" id="base-tag">
+                    <i class="fa-solid fa-wallet"></i> Based on your current city inputs
+                </div>
+
+                <!-- Title Intelligence Result -->
+                <div class="intelligence-box hidden" id="title-intel-box">
+                    <h3><i class="fa-solid fa-brain"></i> AI Pay Intelligence</h3>
+                    <div class="stat-item">
+                        <span class="label">Est. Market Range</span>
+                        <span class="value" id="market-range-val">₹0 - ₹0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Role Level</span>
+                        <span class="value" id="role-level-val">-</span>
+                    </div>
+                    <small style="text-align:center; display:block; margin-top:0.5rem">Based on Title + YOE
+                        Benchmarks</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-container hidden">
+            <h2 class="section-title">Salary Breakup & Analysis</h2>
+            <div class="cities-grid" id="cities-grid">
+                <!-- Cards will be injected here by JS -->
+            </div>
+        </section>
+
+        <!-- Company Intelligence Section -->
+        <section class="company-section">
+            <h2 class="section-title"><i class="fa-solid fa-building-user"></i> Company Intelligence</h2>
+            <div class="card glass input-panel">
+                <div class="input-group">
+                    <label for="company-url">Company URL / Domain</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-link"></i>
+                        <input type="text" id="company-url" placeholder="e.g. google.com">
+                        <button id="fetch-company-btn" class="secondary-btn">Fetch Data</button>
+                    </div>
+                </div>
+
+                <div id="company-results" class="company-results hidden">
+                    <div class="company-header">
+                        <h3 id="co-name">Company Name</h3>
+                        <p id="co-desc">Leading technology company specializing in...</p>
+                    </div>
+                    <div class="company-grid">
+                        <div class="info-box">
+                            <span class="label">Founding Year</span>
+                            <span class="val" id="co-founding">-</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="label">Valuation</span>
+                            <span class="val" id="co-valuation">-</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="label">Glassdoor Rating</span>
+                            <span class="val" id="co-rating">-</span>
+                        </div>
+                    </div>
+
+                    <div class="news-section">
+                        <h4>Latest News & Insights</h4>
+                        <div class="news-actions" id="news-links">
+                            <!-- Links injected here -->
+                        </div>
+                    </div>
+
+                    <div class="products-section">
+                        <h4>Leading Products</h4>
+                        <div class="tags" id="co-products">
+                            <!-- Tags injected here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
